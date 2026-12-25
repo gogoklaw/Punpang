@@ -1,0 +1,152 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Prompt:wght@300;400&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #f8f1e9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Prompt', sans-serif;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+}
+
+.title {
+    font-family: 'Playfair Display', serif;
+    color: #785b4b;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #a58b7a;
+    font-size: 13px;
+    margin-bottom: 100px;
+}
+
+/* Envelope */
+
+.envelope-wrapper {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    margin: auto;
+    cursor: pointer;
+}
+
+.envelope {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #dcb99e;
+    border-radius: 5px;
+}
+
+/* Letter */
+
+.letter {
+    position: absolute;
+    width: 90%;
+    height: 180px;
+    background: #fffdf8;
+    left: 5%;
+    bottom: 5px;
+    padding: 20px;
+    border-radius: 3px;
+    z-index: 1;
+    transition: 0.8s ease;
+    color: #785b4b;
+    font-size: 12px;
+    text-align: left;
+}
+
+.letter h2 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 12px;
+}
+
+.letter p {
+    margin-bottom: 12px;
+    line-height: 1.8;
+}
+
+.signature {
+    text-align: right;
+    font-style: italic;
+}
+
+/* Envelope Pocket */
+
+.pocket {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #e8c8ae;
+    clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+    z-index: 2;
+}
+
+/* Envelope Flap */
+
+.flap {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #c99f82;
+    clip-path: polygon(0 0, 50% 55%, 100% 0);
+    transform-origin: top;
+    transition: 0.6s ease;
+    z-index: 3;
+}
+
+/* Heart */
+
+.heart {
+    position: absolute;
+    top: 75px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #b86b70;
+    font-size: 28px;
+    z-index: 4;
+    transition: 0.4s;
+
+    width: 50px;
+    height: 50px;
+    border-radius: 100%;
+    background-color: #ff4955;
+}
+
+.hint {
+    margin-top: 35px;
+    color: #a58b7a;
+    font-size: 13px;
+}
+
+/* Opening Animation */
+
+.envelope-wrapper.open .flap {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope-wrapper.open .letter {
+    transform: translateY(-130px);
+    height: 230px;
+    z-index: 2;
+    transition-delay: 0.3s;
+}
+
+.envelope-wrapper.open .heart {
+    opacity: 0;
+}
